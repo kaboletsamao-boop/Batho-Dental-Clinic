@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batho Dental Clinic · Palapye</title>
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* --- RESET & BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: #f8f9fc;
+            color: #1a1a2e;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        a { text-decoration: none; color: inherit; }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- BUTTONS --- */
+        .btn-primary {
+            display: inline-block;
+            background: #0b5e7c;
+            color: #fff;
+            padding: 16px 40px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(11, 94, 124, 0.3);
+            letter-spacing: 0.3px;
+        }
+        .btn-primary:hover {
+            background: #094a63;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(11, 94, 124, 0.4);
+        }
+        .btn-secondary {
+            display: inline-block;
+            background: transparent;
+            color: #0b5e7c;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 2px solid #0b5e7c;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: #0b5e7c;
+            color: #fff;
+        }
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #25D366;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .btn-whatsapp:hover {
+            background: #1da851;
+            transform: scale(1.02);
+        }
+
+        /* --- HEADER / NAV --- */
+        header {
+            background: #ffffff;
+            padding: 16px 0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0b5e7c;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            color: #1a8ba8;
+        }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            list-style: none;
+        }
+        .nav-links a {
+            font-weight: 600;
+            color: #2d4059;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: #0b5e7c;
+        }
+        .nav-cta {
+            background: #0b5e7c;
+            color: #fff !important;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+        }
+        .nav-cta:hover {
+            background: #094a63 !important;
+            color: #fff !important;
+        }
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #0b5e7c;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            background: linear-gradient(145deg, #eef5f9 0%, #dce8f0 100%);
+            padding: 80px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(11, 94, 124, 0.04);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: #0b2a3b;
+            margin-bottom: 16px;
+        }
+        .hero-content h1 span {
+            color: #0b5e7c;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #2d4059;
+            max-width: 500px;
+            margin-bottom: 32px;
+        }
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px 40px;
+            margin-top: 20px;
+        }
+        .hero-badges .badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: #1a1a2e;
+        }
+        .hero-badges .badge i {
+            color: #0b5e7c;
+            font-size: 1.2rem;
+        }
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-image .icon-circle {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0b5e7c, #1a8ba8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            color: #fff;
+            box-shadow: 0 20px 60px rgba(11, 94, 124, 0.25);
+        }
+
+        /* --- SECTION TITLES --- */
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 800;
+            text-align: center;
+            color: #0b2a3b;
+            margin-bottom: 12px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #4a5b6e;
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto 48px;
+        }
+
+        /* --- SERVICES --- */
+        .services {
+            padding: 80px 0;
+            background: #fff;
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+        .service-card {
+            background: #f8f9fc;
+            border-radius: 20px;
+            padding: 32px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #e9edf4;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+        }
+        .service-card .icon {
+            font-size: 2.8rem;
+            color: #0b5e7c;
+            margin-bottom: 12px;
+        }
+        .service-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0b2a3b;
+        }
+
+        /* --- PRICING (Hero Section Style) --- */
+        .pricing-highlight {
+            background: linear-gradient(135deg, #0b2a3b, #0b5e7c);
+            color: #fff;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .pricing-highlight .big-price {
+            font-size: 4rem;
+            font-weight: 800;
+            margin: 8px 0;
+        }
+        .pricing-highlight .price-note {
+            color: #b0d4e3;
+            font-size: 1rem;
+        }
+        .pricing-highlight .btn-primary {
+            background: #fff;
+            color: #0b5e7c;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            margin-top: 16px;
+        }
+        .pricing-highlight .btn-primary:hover {
+            background: #f0f4f8;
+        }
+
+        /* --- WHY US --- */
+        .why-us {
+            padding: 80px 0;
+            background: #f8f9fc;
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+        .why-item {
+            text-align: center;
+            padding: 24px;
+        }
+        .why-item .icon {
+            font-size: 2.4rem;
+            color: #0b5e7c;
+            margin-bottom: 12px;
+        }
+        .why-item h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0b2a3b;
+        }
+        .why-item p {
+            color: #4a5b6e;
+            font-size: 0.95rem;
+        }
+
+        /* --- CONTACT / CTA --- */
+        .contact-section {
+            padding: 80px 0;
+            background: #fff;
+        }
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+        .contact-info h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0b2a3b;
+            margin-bottom: 16px;
+        }
+        .contact-info p {
+            color: #4a5b6e;
+            margin-bottom: 24px;
+        }
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        .contact-detail i {
+            width: 44px;
+            height: 44px;
+            background: #eef5f9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0b5e7c;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #dce4ec;
+            border-radius: 12px;
+            font-size: 1rem;
+            margin-bottom: 16px;
+            background: #f8f9fc;
+            transition: border 0.2s;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            outline: none;
+            border-color: #0b5e7c;
+            background: #fff;
+        }
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #0b2a3b;
+            color: #b0c9d9;
+            padding: 40px 0;
+            text-align: center;
+        }
+        footer .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 16px;
+        }
+        footer .social-links a {
+            color: #b0c9d9;
+            font-size: 1.4rem;
+            transition: color 0.2s;
+        }
+        footer .social-links a:hover {
+            color: #fff;
+        }
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-badges {
+                justify-content: center;
+            }
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 16px;
+                padding: 20px 0;
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .pricing-highlight .big-price {
+                font-size: 2.8rem;
+            }
+            .hero-image .icon-circle {
+                width: 180px;
+                height: 180px;
+                font-size: 5rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            .service-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">Batho <span>Dental</span></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#why">Why Us</a></li>
+                <li><a href="#contact" class="nav-cta">Book Now</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>Your Smile, <span>Our Priority</span></h1>
+                <p>General dentistry and orthodontics in the heart of Palapye. We combine clinical excellence with a gentle, patient-first approach.</p>
+                <div class="hero-badges">
+                    <span class="badge"><i class="fas fa-check-circle"></i> General Dentistry</span>
+                    <span class="badge"><i class="fas fa-check-circle"></i> Orthodontics &amp; Braces</span>
+                    <span class="badge"><i class="fas fa-check-circle"></i> Facial Aesthetics</span>
+                </div>
+                <div style="margin-top: 28px;">
+                    <a href="#contact" class="btn-primary">Book an Appointment</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="icon-circle">
+                    <i class="fas fa-tooth"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">Comprehensive dental care for the whole family. From routine check-ups to complete smile makeovers.</p>
+            <div class="service-grid">
+                <div class="service-card"><div class="icon"><i class="fas fa-stethoscope"></i></div><h4>General Dentistry</h4></div>
+                <div class="service-card"><div class="icon"><i class="fas fa-teeth"></i></div><h4>Orthodontics (Braces)</h4></div>
+                <div class="service-card"><div class="icon"><i class="fas fa-smile"></i></div><h4>Facial &amp; Dental Aesthetics</h4></div>
+                <div class="service-card"><div class="icon"><i class="fas fa-balance-scale"></i></div><h4>Balanced Occlusion</h4></div>
+                <div class="service-card"><div class="icon"><i class="fas fa-user-md"></i></div><h4>Anti-Aging Dentistry</h4></div>
+                <div class="service-card"><div class="icon"><i class="fas fa-heart"></i></div><h4>Biologic Envelope Respect</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRICING HIGHLIGHT ===== -->
+    <section class="pricing-highlight" id="pricing">
+        <div class="container">
+            <h2 style="font-size: 2.2rem; font-weight: 700;">Orthodontics Treatment</h2>
+            <p style="color: #b0d4e3; font-size: 1.1rem;">Complete braces package — everything included</p>
+            <div class="big-price">P24,000</div>
+            <p class="price-note">Special offer valid until end of June 2026 · Terms and conditions apply</p>
+            <a href="#contact" class="btn-primary" style="margin-top: 16px;">Enquire About Payment Plans</a>
+        </div>
+    </section>
+
+    <!-- ===== WHY US ===== -->
+    <section class="why-us" id="why">
+        <div class="container">
+            <h2 class="section-title">Why Choose Batho Dental?</h2>
+            <p class="section-subtitle">We don't just straighten teeth — we consider the whole picture of your health and appearance.</p>
+            <div class="why-grid">
+                <div class="why-item"><div class="icon"><i class="fas fa-align-left"></i></div><h4>Teeth Alignment</h4><p>Precise, gentle correction for a confident smile.</p></div>
+                <div class="why-item"><div class="icon"><i class="fas fa-balance-scale"></i></div><h4>Balanced Occlusion</h4><p>Proper bite function for long-term oral health.</p></div>
+                <div class="why-item"><div class="icon"><i class="fas fa-user-tie"></i></div><h4>Facial Harmony</h4><p>Treatment that complements your unique features.</p></div>
+                <div class="why-item"><div class="icon"><i class="fas fa-spa"></i></div><h4>Anti-Aging Effects</h4><p>Dental care that supports a youthful appearance.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT / BOOKING ===== -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Book Your Consultation</h2>
+            <p class="section-subtitle">Ready to transform your smile? Reach out to us today — we're here to help.</p>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>Call, WhatsApp, or visit us at our clinic in Engen Mall, Palapye.</p>
+                    <div class="contact-detail">
+                        <i class="fas fa-phone-alt"></i>
+                        <div><strong>Phone</strong><br><a href="tel:+2674921333">+267 492 1333</a></div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-phone-alt"></i>
+                        <div><strong>Mobile</strong><br><a href="tel:+26773449263">+267 73 449 263</a></div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fab fa-whatsapp"></i>
+                        <div><strong>WhatsApp</strong><br><a href="https://wa.me/26773449263" target="_blank">+267 73 449 263</a></div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div><strong>Location</strong><br>Shop 4, Engen Mall, Palapye</div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <a href="https://wa.me/26773449263" target="_blank" class="btn-whatsapp">
+                            <i class="fab fa-whatsapp"></i> WhatsApp Us
+                        </a>
+                    </div>
+                </div>
+                <form class="contact-form" id="bookingForm">
+                    <input type="text" placeholder="Your Full Name" required>
+                    <input type="tel" placeholder="Phone Number" required>
+                    <input type="email" placeholder="Email Address">
+                    <select required>
+                        <option value="">Select Service</option>
+                        <option value="general">General Dentistry</option>
+                        <option value="braces">Orthodontics (Braces)</option>
+                        <option value="aesthetics">Facial Aesthetics</option>
+                        <option value="other">Other / Enquiry</option>
+                    </select>
+                    <textarea placeholder="Tell us about your dental needs or ask a question..." required></textarea>
+                    <button type="submit" class="btn-primary">Send Enquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.facebook.com/Bathodental" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://wa.me/26773449263" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+            <p>&copy; 2026 Batho Dental Clinic. All rights reserved.</p>
+            <p style="margin-top: 8px; font-size: 0.85rem; color: #7a9aad;">General Dentistry &amp; Orthodontics · Engen Mall, Palapye</p>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Form Handler
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const originalText = btn.textContent;
+            btn.textContent = '✅ Sent!';
+            btn.style.background = '#1a8ba8';
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.style.background = '';
+                this.reset();
+            }, 3000);
+        });
+    </script>
+
+</body>
+</html>
